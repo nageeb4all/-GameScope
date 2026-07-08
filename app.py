@@ -1,17 +1,17 @@
 from fastapi import FastAPI
 
 import json
+
 import requests
 
+from fastapi.responses import FileResponse
 
 app = FastAPI()
 
 
 @app.get("/")
 def home():
-    return {
-        "message": "Steam Explorer is running!"
-    }
+    return FileResponse("templates/index.html")
 
 @app.get("/test")
 def test():

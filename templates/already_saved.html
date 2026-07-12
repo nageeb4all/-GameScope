@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Already Saved</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Inter",sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+        radial-gradient(circle at top left,#29597a 0%,transparent 35%),
+        radial-gradient(circle at bottom right,#4b2c68 0%,transparent 35%),
+        linear-gradient(135deg,#0d1117,#161b22,#0f1722);
+
+    overflow:hidden;
+}
+
+body::before,
+body::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:450px;
+    height:450px;
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+    opacity:.35;
+}
+
+body::before{
+
+    background:#4aa8ff;
+
+    top:-150px;
+    left:-120px;
+}
+
+body::after{
+
+    background:#7b61ff;
+
+    bottom:-150px;
+    right:-120px;
+}
+
+/* Glass Card */
+
+.card{
+
+    width:520px;
+
+    padding:45px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(28px);
+    -webkit-backdrop-filter:blur(28px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    border-radius:28px;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.45),
+        inset 0 1px 1px rgba(255,255,255,.15);
+}
+
+.icon{
+
+    font-size:70px;
+
+    margin-bottom:20px;
+}
+
+h1{
+
+    color:white;
+
+    font-size:34px;
+
+    margin-bottom:15px;
+}
+
+p{
+
+    color:rgba(255,255,255,.75);
+
+    font-size:17px;
+
+    line-height:1.6;
+
+    margin-bottom:35px;
+}
+
+.button{
+
+    display:block;
+
+    width:100%;
+
+    padding:16px;
+
+    margin-top:15px;
+
+    text-decoration:none;
+
+    color:white;
+
+    border-radius:16px;
+
+    font-weight:600;
+
+    transition:.25s;
+}
+
+/* Primary Button */
+
+.primary{
+
+    background:linear-gradient(135deg,#66c0f4,#4c8eff);
+
+    box-shadow:0 12px 30px rgba(76,142,255,.35);
+}
+
+.primary:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 20px 40px rgba(76,142,255,.45);
+}
+
+/* Secondary Button */
+
+.secondary{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(20px);
+}
+
+.secondary:hover{
+
+    background:rgba(255,255,255,.12);
+
+    transform:translateY(-3px);
+}
+
+.footer{
+
+    margin-top:30px;
+
+    color:rgba(255,255,255,.35);
+
+    font-size:13px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="icon">❤️</div>
+
+    <h1>Game Already Saved</h1>
+
+    <p>
+        This game is already in your collection.<br>
+        You can continue searching for more games or view your saved library.
+    </p>
+
+    <a href="/" class="button primary">
+        🔍 Back to Search
+    </a>
+
+    <a href="/history" class="button secondary">
+        ❤️ View Saved Games
+    </a>
+
+    <div class="footer">
+        Your collection is up to date.
+    </div>
+
+</div>
+
+</body>
+
+</html>

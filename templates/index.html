@@ -1,26 +1,278 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>GameScope</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Game Explorer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Inter",sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at top left,#29597a 0%,transparent 35%),
+    radial-gradient(circle at bottom right,#4b2c68 0%,transparent 35%),
+    linear-gradient(135deg,#0d1117,#161b22,#0f1722);
+
+    overflow:hidden;
+}
+
+/* Floating blurry circles */
+
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.35;
+}
+
+body::before{
+    background:#3fa9f5;
+    top:-120px;
+    left:-120px;
+}
+
+body::after{
+    background:#7b61ff;
+    bottom:-150px;
+    right:-100px;
+}
+
+/* Glass Card */
+
+.container{
+
+    width:460px;
+    padding:45px;
+
+    border-radius:28px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(28px);
+    -webkit-backdrop-filter:blur(28px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.45),
+    inset 0 1px 1px rgba(255,255,255,.18);
+
+    position:relative;
+}
+
+/* Tiny glow line */
+
+.container::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:20%;
+    width:60%;
+    height:1px;
+
+    background:rgba(255,255,255,.35);
+}
+
+.logo{
+
+    font-size:58px;
+    margin-bottom:15px;
+}
+
+h1{
+
+    font-size:38px;
+    font-weight:700;
+    letter-spacing:.5px;
+
+    margin-bottom:8px;
+}
+
+.subtitle{
+
+    color:rgba(255,255,255,.75);
+
+    margin-bottom:35px;
+
+    font-size:16px;
+}
+
+/* Input */
+
+.input-group{
+
+    margin-bottom:22px;
+}
+
+input{
+
+    width:100%;
+    padding:16px 20px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    color:white;
+
+    border-radius:16px;
+
+    outline:none;
+
+    font-size:16px;
+
+    transition:.25s;
+}
+
+input::placeholder{
+
+    color:rgba(255,255,255,.45);
+}
+
+input:focus{
+
+    border-color:#66c0f4;
+
+    box-shadow:0 0 25px rgba(102,192,244,.25);
+
+    background:rgba(255,255,255,.09);
+}
+
+/* Buttons */
+
+button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+    margin-top:12px;
+
+    color:white;
+
+    background:linear-gradient(135deg,#66c0f4,#4c8eff);
+
+    box-shadow:
+    0 10px 25px rgba(71,157,255,.35);
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 18px 35px rgba(71,157,255,.45);
+}
+
+.secondary{
+
+    background:rgba(255,255,255,.07);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:none;
+}
+
+.secondary:hover{
+
+    background:rgba(255,255,255,.12);
+}
+
+a{
+    text-decoration:none;
+}
+
+.footer{
+
+    margin-top:28px;
+
+    color:rgba(255,255,255,.4);
+
+    font-size:13px;
+}
+
+</style>
+
 </head>
 
 <body>
 
-<h1>🎮 GameScope</h1>
+<div class="container">
 
-<form action="/search" method="post">
+    <div class="logo">🎮</div>
 
-<input 
-type="text"
-name="game_name"
-required
->
+    <h1>Game Explorer</h1>
 
-<button>
-Search
-</button>
+    <p class="subtitle">
+        Search any game using the RAWG API
+    </p>
 
-</form>
+    <form action="/search" method="post">
+
+        <div class="input-group">
+
+            <input
+                name="game_name"
+                type="text"
+                placeholder="Search for a game..."
+                required
+                minlength="2">
+
+        </div>
+
+        <button type="submit">
+            🔍 Search Games
+        </button>
+
+    </form>
+
+    <a href="/history">
+
+        <button class="secondary">
+            ❤️ Saved Games
+        </button>
+
+    </a>
+
+    <div class="footer">
+        Modern Glass UI • Business Dark Theme
+    </div>
+
+</div>
 
 </body>
 </html>

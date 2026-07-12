@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Saved Games</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Inter",sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+        radial-gradient(circle at top left,#29597a 0%,transparent 35%),
+        radial-gradient(circle at bottom right,#4b2c68 0%,transparent 35%),
+        linear-gradient(135deg,#0d1117,#161b22,#0f1722);
+
+    color:white;
+
+    overflow-x:hidden;
+}
+
+/* Background Glow */
+
+body::before,
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:450px;
+    height:450px;
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+    opacity:.35;
+
+    z-index:-1;
+}
+
+body::before{
+
+    background:#4aa8ff;
+
+    top:-150px;
+    left:-120px;
+}
+
+body::after{
+
+    background:#7b61ff;
+
+    bottom:-150px;
+    right:-120px;
+}
+
+/* Header */
+
+.header{
+
+    text-align:center;
+
+    padding:60px 20px 30px;
+}
+
+.header h1{
+
+    font-size:42px;
+
+    margin-bottom:10px;
+}
+
+.header p{
+
+    color:rgba(255,255,255,.65);
+
+    font-size:17px;
+}
+
+/* Grid */
+
+.container{
+
+    width:min(1400px,90%);
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(300px,1fr));
+
+    gap:30px;
+
+    padding-bottom:60px;
+}
+
+/* Game Card */
+
+.card{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    transition:.35s;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.35),
+        inset 0 1px 1px rgba(255,255,255,.15);
+}
+
+.card:hover{
+
+    transform:
+        translateY(-8px)
+        scale(1.02);
+
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.45);
+}
+
+/* Image */
+
+.card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+    display:block;
+}
+
+/* Content */
+
+.content{
+
+    padding:22px;
+}
+
+.content h2{
+
+    margin-bottom:15px;
+
+    font-size:24px;
+}
+
+.info{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:15px;
+
+    padding:14px;
+
+    background:rgba(255,255,255,.05);
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.info span{
+
+    font-size:15px;
+
+    color:rgba(255,255,255,.9);
+}
+
+/* Back Button */
+
+.footer{
+
+    text-align:center;
+
+    margin-bottom:50px;
+}
+
+.footer a{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:14px 28px;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(20px);
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.25s;
+}
+
+.footer a:hover{
+
+    background:rgba(255,255,255,.12);
+
+    transform:translateY(-3px);
+}
+
+/* Empty State */
+
+.empty{
+
+    grid-column:1/-1;
+
+    text-align:center;
+
+    padding:60px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(25px);
+
+    border-radius:24px;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    color:rgba(255,255,255,.7);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>❤️ Saved Games</h1>
+
+    <p>Your personal game collection</p>
+
+</div>
+
+<div class="container" id="games">
+
+</div>
+
+<div class="footer">
+
+    <a href="/">
+        ← Back to Search
+    </a>
+
+</div>
+
+<script>
+
+fetch("/saved_games")
+.then(response => response.json())
+.then(games => {
+
+    const container = document.getElementById("games");
+
+    container.innerHTML = "";
+
+    if (games.length === 0){
+
+        container.innerHTML = `
+            <div class="empty">
+                <h2>🎮 No saved games yet</h2>
+                <br>
+                <p>Search for a game and save it to build your collection.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    games.forEach(game => {
+
+        container.innerHTML += `
+        <div class="card">
+
+            <img src="${game.image}" alt="${game.name}">
+
+            <div class="content">
+
+                <h2>${game.name}</h2>
+
+                <div class="info">
+                    <span>⭐ ${game.rating}</span>
+                    <span>📅 ${game.released}</span>
+                </div>
+
+            </div>
+
+        </div>
+        `;
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

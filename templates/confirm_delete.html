@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Delete Game</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Inter",sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+        radial-gradient(circle at top left,#29597a 0%,transparent 35%),
+        radial-gradient(circle at bottom right,#4b2c68 0%,transparent 35%),
+        linear-gradient(135deg,#0d1117,#161b22,#0f1722);
+
+    color:white;
+}
+
+body::before,
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:450px;
+    height:450px;
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+    opacity:.35;
+
+    z-index:-1;
+}
+
+body::before{
+
+    background:#4aa8ff;
+
+    top:-150px;
+    left:-120px;
+}
+
+body::after{
+
+    background:#7b61ff;
+
+    bottom:-150px;
+    right:-120px;
+}
+
+.card{
+
+    width:420px;
+
+    padding:40px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:24px;
+
+    text-align:center;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.35),
+        inset 0 1px 1px rgba(255,255,255,.15);
+}
+
+h1{
+
+    font-size:32px;
+
+    margin-bottom:15px;
+}
+
+p{
+
+    color:rgba(255,255,255,.7);
+
+    margin-bottom:35px;
+}
+
+.buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+}
+
+button,
+a{
+
+    padding:14px 28px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    text-decoration:none;
+
+    font-size:16px;
+
+    transition:.25s;
+}
+
+button{
+
+    background:#d32f2f;
+
+    color:white;
+}
+
+button:hover{
+
+    background:#b71c1c;
+
+    transform:translateY(-2px);
+}
+
+a{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    color:white;
+}
+
+a:hover{
+
+    background:rgba(255,255,255,.12);
+
+    transform:translateY(-2px);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>🗑 Delete Game</h1>
+
+    <p>Are you sure you want to remove this game from your saved collection?</p>
+
+    <div class="buttons">
+
+        <form action="/delete" method="POST">
+
+            <input type="hidden" id="game_id" name="game_id">
+
+            <button type="submit">
+                Delete
+            </button>
+
+        </form>
+
+        <a href="/history">
+            Cancel
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("game_id").value = params.get("id");
+
+</script>
+
+</body>
+
+</html>

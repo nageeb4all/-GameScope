@@ -243,30 +243,36 @@ a{
 
     <form action="/search" method="post">
 
-        <div class="input-group">
+    <div class="input-group">
 
-            <input
-                name="game_name"
-                type="text"
-                placeholder="Search for a game..."
-                required
-                minlength="2">
+        <input
+            name="game_name"
+            type="text"
+            placeholder="Search for a game..."
+            required
+            minlength="2">
 
-        </div>
+    </div>
 
-        <button type="submit">
-            🔍 Search Games
-        </button>
+    <button type="submit">
+        🔍 Search Games
+    </button>
 
-    </form>
+</form>
 
-    <a href="/history">
+<form action="/random" method="get">
 
-        <button class="secondary">
-            ❤️ Saved Games
-        </button>
+    <button type="submit" class="secondary">
+        🎲 Random Game
+    </button>
 
-    </a>
+</form>
+
+<a href="/history">
+    <button class="secondary">
+        ❤️ Saved Games
+    </button>
+</a>
 
     <div class="footer">
         Modern Glass UI • Business Dark Theme

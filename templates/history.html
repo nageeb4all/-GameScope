@@ -254,6 +254,38 @@ body::after{
     color:rgba(255,255,255,.7);
 }
 
+.card{
+    position:relative;
+}
+
+.delete-btn{
+
+    position:absolute;
+
+    top:15px;
+    right:15px;
+
+    background:#e53935;
+    color:white;
+
+    border:none;
+    border-radius:10px;
+
+    padding:8px 12px;
+
+    cursor:pointer;
+
+    opacity:0;
+
+    transition:.3s;
+}
+
+.card:hover .delete-btn{
+
+    opacity:1;
+
+}
+
 </style>
 
 </head>
@@ -308,6 +340,11 @@ fetch("/saved_games")
         container.innerHTML += `
         <div class="card">
 
+            <button class="delete-btn"
+                    onclick="window.location='/confirm_delete?id=${game.id}'">
+                🗑
+            </button>
+
             <img src="${game.image}" alt="${game.name}">
 
             <div class="content">
@@ -327,6 +364,7 @@ fetch("/saved_games")
     });
 
 });
+
 
 </script>
 

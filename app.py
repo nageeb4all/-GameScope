@@ -1,5 +1,33 @@
 from fastapi import FastAPI, Form
 
+import random
+
+def random_game():
+    url = "https://api.rawg.io/api/games"
+
+    params = {
+        "key": "033b1009b7fa4f338cda9064f5922054",
+        "page_size": 40,
+        "ordering": "-metacritic",
+        "page": random.randint(1, 30)
+    }
+
+    response = requests.get(url, params=params)
+
+    if response.status_code != 200:
+        return {"error": "API request failed"}
+
+    games = response.json()["results"]
+    game = random.choice(games)
+
+    return {
+        "name": game["name"],
+        "rating": game["rating"],
+        "released": game["released"],
+        "image": game["background_image"],
+        "id": game["id"]
+    }
+
 import json
 
 import requests
@@ -53,9 +81,32 @@ def save_database(data):
     with open("db.json", "w", encoding="utf-8") as file:
         json.dump(data, file, indent=4)
 
+@app.post("/delete")
+def delete_game(game_id: int = Form(...)):
+
+    database = read_database()
+
+    database = [game for game in database if game["id"] != game_id]
+
+    save_database(database)
+
+    return RedirectResponse(url="/history", status_code=303)
+
+@app.get("/confirm_delete")
+def confirm_delete():
+    return FileResponse("templates/confirm_delete.html")
+
 @app.get("/")
 def home():
     return FileResponse("templates/index.html")
+
+@app.get("/random")
+def get_random_game():
+    global last_game
+
+    last_game = random_game()
+
+    return RedirectResponse("/results", status_code=303)
 
 @app.get("/already_saved")
 def error_saved():
@@ -90,9 +141,18 @@ def get_last_game():
 def search(game_name: str = Form(...)):
     global last_game
 
-    last_game = search_game(game_name)
+    result = search_game(game_name)
+
+    if "error" in result:
+        return RedirectResponse(url="/game_not_found", status_code=303)
+
+    last_game = result
 
     return RedirectResponse(url="/results", status_code=303)
+
+@app.get("/game_not_found")
+def game_not_found():
+    return FileResponse("templates/game_not_found.html")
 
 @app.post("/save")
 def save_game(game_name: str = Form(...)):

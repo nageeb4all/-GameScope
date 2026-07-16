@@ -93,6 +93,40 @@ body::after{
     font-size:17px;
 }
 
+#searchBar{
+
+    width:350px;
+
+    max-width:90%;
+
+    margin-top:25px;
+
+    padding:14px 18px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(20px);
+
+    color:white;
+
+    font-size:16px;
+
+}
+
+#searchBar::placeholder{
+
+    color:rgba(255,255,255,.6);
+
+}
+
 /* Grid */
 
 .container{
@@ -114,6 +148,9 @@ body::after{
 /* Game Card */
 
 .card{
+    cursor:pointer;
+
+    position:relative;
 
     background:rgba(255,255,255,.08);
 
@@ -133,6 +170,31 @@ body::after{
         inset 0 1px 1px rgba(255,255,255,.15);
 }
 
+.card::after{
+
+    content:"Click for details";
+
+    position:absolute;
+
+    left:15px;
+    bottom:15px;
+
+    background:rgba(0,0,0,.55);
+
+    padding:8px 12px;
+
+    border-radius:10px;
+
+    font-size:13px;
+
+    opacity:0;
+
+    transition:.3s;
+
+    pointer-events:none;
+
+}
+
 .card:hover{
 
     transform:
@@ -141,6 +203,13 @@ body::after{
 
     box-shadow:
         0 30px 60px rgba(0,0,0,.45);
+
+}
+
+.card:hover::after{
+
+    opacity:1;
+
 }
 
 /* Image */
@@ -280,6 +349,38 @@ body::after{
     transition:.3s;
 }
 
+.details-btn{
+
+    width:100%;
+
+    margin-top:18px;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    background:linear-gradient(135deg,#66c0f4,#4c8eff);
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.details-btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
 .card:hover .delete-btn{
 
     opacity:1;
@@ -297,6 +398,11 @@ body::after{
     <h1>❤️ Saved Games</h1>
 
     <p>Your personal game collection</p>
+
+    <input
+        type="text"
+        id="searchBar"
+        placeholder="🔍 Search your library...">
 
 </div>
 
@@ -335,39 +441,63 @@ fetch("/saved_games")
         return;
     }
 
-    games.forEach(game => {
+games.forEach(game => {
 
-        container.innerHTML += `
-        <div class="card">
+    container.innerHTML += `
+    <div class="card"
+         data-name="${game.name.toLowerCase()}"
+         onclick="window.location='/game/${game.id}'">>
 
-            <button class="delete-btn"
-                    onclick="window.location='/confirm_delete?id=${game.id}'">
-                🗑
-            </button>
+        <button
+            class="delete-btn"
+            onclick="event.stopPropagation(); window.location='/confirm_delete?id=${game.id}'">
 
-            <img src="${game.image}" alt="${game.name}">
+            🗑
 
-            <div class="content">
+        </button>
 
-                <h2>${game.name}</h2>
+        <img src="${game.image}" alt="${game.name}">
 
-                <div class="info">
-                    <span>⭐ ${game.rating}</span>
-                    <span>📅 ${game.released}</span>
-                </div>
+        <div class="content">
+
+            <h2>${game.name}</h2>
+
+            <div class="info">
+
+                <span>⭐ ${game.rating}</span>
+
+                <span>📅 ${game.released}</span>
 
             </div>
 
         </div>
-        `;
+
+    </div>
+    `;
+
+});
+});
+
+document.getElementById("searchBar").addEventListener("input", function(){
+
+    const search = this.value.toLowerCase();
+
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+
+        const name = card.dataset.name;
+
+        if(name.includes(search))
+            card.style.display = "";
+        else
+            card.style.display = "none";
 
     });
 
 });
 
-
 </script>
 
 </body>
-
 </html>

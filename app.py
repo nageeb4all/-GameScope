@@ -21,11 +21,13 @@ def random_game():
     game = random.choice(games)
 
     return {
+        "id": game["id"],
         "name": game["name"],
         "rating": game["rating"],
-        "released": game["released"],
-        "image": game["background_image"],
-        "id": game["id"]
+        "metacritic": game.get("metacritic", "N/A"),
+        "released": game.get("released", "Unknown"),
+        "image": game.get("background_image"),
+        "platforms": game.get("platforms", [])
     }
 
 import json
@@ -58,11 +60,13 @@ def search_game(name):
             game = games[0]
 
             return {
+                "id": game["id"],
                 "name": game["name"],
                 "rating": game["rating"],
-                "released": game["released"],
-                "image": game["background_image"],
-                "id": game["id"]
+                "metacritic": game.get("metacritic", "N/A"),
+                "released": game.get("released", "Unknown"),
+                "image": game.get("background_image"),
+                "platforms": game.get("platforms", [])
             }
 
         return {
@@ -121,12 +125,71 @@ def test():
 def history():
     return FileResponse("templates/history.html")
 
+def get_game_details(game_id):
+
+    url = f"https://api.rawg.io/api/games/{game_id}"
+
+    params = {
+        "key": "033b1009b7fa4f338cda9064f5922054"
+    }
+
+    response = requests.get(url, params=params)
+
+    if response.status_code == 200:
+        return response.json()
+
+    return {"error": "Game not found"}
+
+details = None
+
+@app.get("/details")
+def get_details():
+    return details
+
+@app.get("/game/{game_id}")
+def game(game_id:int):
+
+    global game_details
+    global game_screenshots
+
+    game_details = get_game_details(game_id)
+
+    game_screenshots = get_screenshots(game_id)
+
+    return FileResponse("templates/game.html")
+
+@app.get("/screenshots")
+def screenshots():
+    return game_screenshots
+
+def get_screenshots(game_id):
+
+    url = f"https://api.rawg.io/api/games/{game_id}/screenshots"
+
+    params = {
+        "key": "033b1009b7fa4f338cda9064f5922054"
+    }
+
+    response = requests.get(url, params=params)
+
+    if response.status_code == 200:
+        return response.json()["results"]
+
+    return []
+
+@app.get("/game_details")
+def details():
+    return game_details
 
 @app.get("/saved_games")
 def saved_games():
     return read_database()
 
 last_game = None
+
+game_details = None
+
+game_screenshots = []
 
 @app.get("/results")
 def results():

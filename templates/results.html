@@ -9,6 +9,9 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 <style>
 
 *{
@@ -226,6 +229,14 @@ button:hover{
     font-size:13px;
 }
 
+#platforms{
+    font-size:28px;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
 </style>
 
 </head>
@@ -247,8 +258,20 @@ button:hover{
             ⭐ Rating:
         </h3>
 
+        <h3 id="metacritic">
+            🟩 Metacritic:
+        </h3>
+
+        </div>
+
+    <div class="info">
+
         <h3 id="released">
             📅 Released:
+        </h3>
+
+        <h3 id="platforms">
+            🖥️ Platforms:
         </h3>
 
     </div>
@@ -265,6 +288,12 @@ button:hover{
         </button>
 
     </form>
+
+    <button
+        id="detailsBtn"
+        type="button">
+        📖 More Details
+    </button>
 
     <a class="back" href="/">
         ← Back to Search
@@ -286,14 +315,53 @@ fetch("/last_game")
         return;
     }
 
+    document.getElementById("detailsBtn").onclick = () => {
+        window.location = "/game/" + game.id;
+    };
+
     document.getElementById("name").innerText =
         game.name;
 
     document.getElementById("rating").innerText =
         "⭐ Rating: " + game.rating;
 
+    document.getElementById("metacritic").innerText =
+        "🟩 Metacritic: " + (game.metacritic ?? "N/A");
+
     document.getElementById("released").innerText =
         "📅 Released: " + game.released;
+
+    const icons = new Set();
+
+game.platforms.forEach(p => {
+
+    const slug = p.platform.slug;
+
+    if (slug === "pc")
+        icons.add('<i class="fa-brands fa-windows"></i>');
+
+    else if (slug.includes("playstation"))
+        icons.add('<i class="fa-brands fa-playstation"></i>');
+
+    else if (slug.includes("xbox"))
+        icons.add('<i class="fa-brands fa-xbox"></i>');
+
+    else if (slug.includes("mac"))
+        icons.add('<i class="fa-brands fa-apple"></i>');
+
+    else if (slug === "linux")
+        icons.add('<i class="fa-brands fa-linux"></i>');
+
+    else if (slug === "android")
+        icons.add('<i class="fa-brands fa-android"></i>');
+
+    else if (slug.includes("nintendo"))
+        icons.add("🎮");
+
+});
+
+document.getElementById("platforms").innerHTML =
+    [...icons].join(" ");
 
     document.getElementById("image").src =
         game.image;
@@ -302,6 +370,10 @@ fetch("/last_game")
         game.name;
 
 });
+
+document.getElementById("detailsBtn").onclick = () => {
+    window.location = "/game/" + game.id;
+};
 </script>
 
 </body>
